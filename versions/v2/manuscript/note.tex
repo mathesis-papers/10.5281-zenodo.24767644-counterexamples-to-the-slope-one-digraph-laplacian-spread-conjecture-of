@@ -1,0 +1,124 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counterexamples to the slope-one digraph Laplacian spread conjecture of Barrett, Cameron, Evans, Hall and Kempton},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Digraph Laplacian spread; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{Counterexamples to the slope-one digraph Laplacian spread conjecture of Barrett, Cameron, Evans, Hall and Kempton}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore, Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+We refute the slope-one upper-bound conjecture for the Laplacian spread of unweighted digraphs posed by Barrett, Cameron, Evans, Hall and Kempton (Conjecture~6.7, p.~16 of arXiv:2206.15410v1). Two rational Rayleigh quotients on their five-vertex example give a spread of at least $5+13/679$. Equal independent blow-ups multiply the excess over order by the cluster size. Joining a new vertex in both directions to every old vertex shifts both quotients equally, so even strongly connected digraphs exceed every fixed intercept at all sufficiently large orders.
+\end{abstract}
+
+\section{The conjecture and the construction}
+For an unweighted loopless digraph $G$ on $n\ge2$ vertices, let $A$ be its $0$--$1$ adjacency matrix, with $A_{ij}=1$ for the arc $i\to j$. Opposite arcs are allowed. Let $D$ be the diagonal matrix of out-degrees and $L=D-A$. For a real vector $z$, write $E_G(z)=z^{\mathsf T}Lz$ and let $\mathbf 1$ be the all-ones vector. Following \cite[\S2]{source}, define $\alpha(G)$ and $\beta(G)$ as the minimum and maximum of $E_G$ on the unit sphere in $\mathbf 1^\perp$, and $\operatorname{sp}(G)=\beta(G)-\alpha(G)$. The extrema exist by compactness. Thus for nonzero zero-sum vectors $x,y$,
+\begin{equation}\label{eq:two}
+ \operatorname{sp}(G)\ge\frac{E_G(x)}{\|x\|^2}-\frac{E_G(y)}{\|y\|^2}.
+\end{equation}
+
+Conjecture~6.7 of \cite[p.~16]{source} proposes replacing the bound $\operatorname{sp}(G)\le 5(n-1)/2$ in equation~(3.2) by a linear upper bound of slope one. It asserts that a single real $C$ works in $\operatorname{sp}(G)\le n+C$ for all such $G$. The authors' Figure~3 already exhibits spread greater than order, but by itself does not rule out a positive intercept.
+
+Label the vertices of their Figure~3 digraph $H$ from 1 to 5 so its adjacency rows are $00100$, $10111$, $11011$, $00000$, $00000$. For each integer $m\ge1$, form $H_m$ by replacing every vertex $i$ by an independent set $V_i$ of $m$ vertices. For every base arc $i\to j$ include all $m^2$ arcs from $V_i$ to $V_j$, and include no other arcs. The resulting digraph is unweighted and loopless, of order $5m$.
+% Explain the question, answer, significance and relation to previous work.
+% Cite a posed problem or borrowed result at its exact source location,
+% for example \cite[Theorem~1.2]{source}. Introduce notation as it is needed.
+
+% State the theorem early and give its complete proof. Add lemmas, examples,
+% further sections and appendices where the mathematical argument needs them.
+
+\begin{theorem}\label{thm:main}
+For every $m\ge1$, $\operatorname{sp}(H_m)\ge 5m+13m/679$. In particular, no real $C$ gives $\operatorname{sp}(G)\le n+C$ for every loopless unweighted digraph of order $n\ge2$.
+\end{theorem}
+
+\begin{proof}
+Take $x=(2,26,-26,-1,-1)^{\mathsf T}$ and $y=(0,0,0,1,-1)^{\mathsf T}$. Both are zero-sum, with squared norms $1358$ and $2$. For any zero-sum vector $z=(a,b,c,d,e)^{\mathsf T}$, the nonzero rows of $L$ give
+\[
+ E_H(z)=a(a-c)+b(4b-a-c-d-e)+c(4c-a-b-d-e)
+       =a(a-c)+5b^2+5c^2.
+\]
+Consequently $E_H(x)=56+5\cdot676+5\cdot676=6816$ and $E_H(y)=0$.
+
+For a vector $z$ on $H$, let $\widehat z$ take value $z_i$ throughout $V_i$. Its coordinate sum and squared norm are $m$ times those of $z$. The identity $E_G(z)=\sum_{i\to j}z_i(z_i-z_j)$ follows from $L=D-A$. Every base arc contributes $m^2$ identical terms to $E_{H_m}(\widehat z)$, so this energy is $m^2E_H(z)$. Applying \eqref{eq:two} to $\widehat x,\widehat y$ gives $\operatorname{sp}(H_m)\ge 6816m/1358=5m+13m/679$. For any proposed $C$, take an integer $m>\max(0,679C/13)$.
+\end{proof}
+
+% Optional supporting material:
+% - Give the scope of Lean verification or finite computations where relevant,
+%   with a pinned .lean link or the exact finite domain and method.
+% - Use a comparison/coverage table only when it helps explain several results.
+% - Add acknowledgements, consequences or open questions when they add content.
+% - Use \appendix for lengthy supporting proofs that the main text references.
+
+\begin{corollary}\label{cor:all}
+For each integer $n\ge5$ there is a loopless unweighted digraph $G$ of order $n$ with $\operatorname{sp}(G)\ge (3408/679)\lfloor n/5\rfloor$. In particular, for every fixed $C$, such a digraph with $\operatorname{sp}(G)>n+C$ exists at every sufficiently large order.
+\end{corollary}
+\begin{proof}
+Write $n=5m+r$ with $0\le r\le4$. Add $r$ isolated vertices to $H_m$ and extend the two witness vectors by zeros. Their quotients are unchanged because the Laplacian is the direct sum of that of $H_m$ and a zero block. The excess over $n$ is at least $13m/679-r\ge13m/679-4$, which tends to infinity with $n$.
+\end{proof}
+
+\begin{corollary}[Strong connectivity]\label{cor:connected}
+For each integer $n\ge6$ there is a strongly connected loopless unweighted digraph $G$ of order $n$ with $\operatorname{sp}(G)\ge(3408/679)\lfloor(n-1)/5\rfloor$. Thus every proposed bound $n+C$ fails at every sufficiently large order even in this class.
+\end{corollary}
+\begin{proof}
+Take the graph of order $n-1$ and the two witnesses in Corollary~\ref{cor:all}. Add a vertex $v$ and both arcs between $v$ and each old vertex. There is a directed path via $v$ between any two old vertices. Extend each witness by zero at $v$. For each old vertex $i$, the arc $i\to v$ adds $z_i^2$ to the energy and $v\to i$ adds zero. Thus each Rayleigh quotient increases by one, and their difference stays the same. If $n=5m+r+1$ with $0\le r\le4$, the resulting excess over $n$ is at least $13m/679-r-1$, which tends to infinity.
+\end{proof}
+
+\paragraph{Scope.} The same examples apply when arc weights in $[0,1]$ are allowed. The first cluster has out-degree minus in-degree $-m$ even after either addition. Examples with spread greater than their order also lie outside the polygonal class by \cite[Theorem~3.4]{source}. This does not settle Conjectures~6.1--6.6 or determine the best universal slope. Li's subsequently withdrawn corrigendum concerns balanced digraphs \cite[Corollary~3.4]{corrigendum}. The bound $n-1$ for undirected graphs is a different result \cite[Corollary~3.4]{undirected}.
+
+\paragraph{Verification.} The pinned \href{https://github.com/the-omega-institute/trureturing/blob/d2e4fc3127389e556fa518d82d6d849de98d74f5/D5/S3/Combinatorics/SpectralGraph/BarrettLaplacianSpreadSlopeRefutation.lean}{Lean source} defines the conjecture as \texttt{claim} and proves its negation as \texttt{result}, using the family bound of Theorem~\ref{thm:main} (\texttt{blowup\_spread}). Corollaries~\ref{cor:all} and~\ref{cor:connected} have written proofs. The accompanying Python calculation verifies the two base-vector certificates and checks the lift, padding and added-vertex identities over a finite range.
+
+\begingroup
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\raggedright
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{source} W.~Barrett, T.~R.~Cameron, E.~Evans, H.~T.~Hall and M.~Kempton,
+\emph{On the Laplacian spread of digraphs}, Linear Algebra Appl. \textbf{664} (2023), 126--146.
+\href{https://doi.org/10.1016/j.laa.2023.01.016}{doi:10.1016/j.laa.2023.01.016};
+\href{https://arxiv.org/abs/2206.15410v1}{arXiv:2206.15410v1} (locators refer to this version).
+\bibitem{corrigendum} B.~Li,
+\emph{Corrigendum to the equivalent statement of the Laplacian Spread Conjecture},
+\href{https://arxiv.org/abs/2411.02440v3}{arXiv:2411.02440v3}, 12 November 2024 (withdrawn).
+\bibitem{undirected} B.~Li and Q.~Ji, \emph{A linear algebraic proof of the Laplacian spread conjecture},
+\href{https://arxiv.org/abs/2607.03711v1}{arXiv:2607.03711v1}, 4 July 2026.
+\end{thebibliography}
+\endgroup
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\smallskip
+% Our short notes use CC BY 4.0. For other manuscripts, use the authors'
+% actual approved licence and update the PDF metadata above accordingly.
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "id": "op-bce20",
+  "revision": 2,
+  "problem_ids": ["op-bce20"],
+  "topic": "The conjectured universal slope-one upper bound for the Laplacian spread of unweighted digraphs",
+  "title": "Counterexamples to the slope-one digraph Laplacian spread conjecture of Barrett, Cameron, Evans, Hall and Kempton",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We refute the slope-one upper-bound conjecture for the Laplacian spread of unweighted digraphs posed by Barrett, Cameron, Evans, Hall and Kempton (Conjecture 6.7, p. 16 of arXiv:2206.15410v1). Two rational Rayleigh quotients on their five-vertex example give a spread of at least 5 + 13/679. Equal independent blow-ups multiply the excess over order by the cluster size. Joining a new vertex in both directions to every old vertex shifts both quotients equally, so even strongly connected digraphs exceed every fixed intercept at all sufficiently large orders.",
+  "summary": "The independent-cluster examples of order 5m have spread at least 3408m/679. The Lean declaration result proves that no slope-one upper bound holds with a fixed intercept. Written proofs give bounds at every order n >= 5 and for strongly connected digraphs at every order n >= 6.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/d2e4fc3127389e556fa518d82d6d849de98d74f5/D5/S3/Combinatorics/SpectralGraph/BarrettLaplacianSpreadSlopeRefutation.lean"
+}

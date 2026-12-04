@@ -1,0 +1,4 @@
+Base certificates (sum, squared norm, energy): (0, 1358, 6816), (0, 2, 0).
+Base quotient difference: 3408/679; excess over five: 13/679.
+Lifting and zero-padding identities: m=1,...,8 and r=0,...,4 (40 cases).
+Bidirected new vertex: both quotients increase by one in all 40 cases.

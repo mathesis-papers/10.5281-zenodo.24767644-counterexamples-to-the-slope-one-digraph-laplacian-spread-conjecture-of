@@ -5,13 +5,15 @@
 We refute the slope-one upper-bound conjecture for the Laplacian spread of unweighted digraphs posed by Barrett, Cameron, Evans, Hall and Kempton (Conjecture 6.7, p. 16 of arXiv:2206.15410v1). Two rational Rayleigh quotients on their five-vertex example give a spread of at least 5 + 13/679. Equal independent blow-ups multiply the excess over order by the cluster size. Joining a new vertex in both directions to every old vertex shifts both quotients equally, so even strongly connected digraphs exceed every fixed intercept at all sufficiently large orders.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24767645](https://doi.org/10.5281/zenodo.24767645)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24767644](https://doi.org/10.5281/zenodo.24767644)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [op-bce20](https://mathesis-omega-research.apps.chrono-ai.fun/papers/op-bce20?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Counterexamples to the slope-one digraph Laplacian spread conjecture of Barrett, Cameron, Evans, Hall and Kempton. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/op-bce20?version=2
+Haobo Ma, Wenlin Zhang (2026). Counterexamples to the slope-one digraph Laplacian spread conjecture of Barrett, Cameron, Evans, Hall and Kempton. Mathesis, version 2. https://doi.org/10.5281/zenodo.24767645
 
 ## Statement progress
 
